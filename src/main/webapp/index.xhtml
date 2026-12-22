@@ -1,0 +1,26 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Dashboard</ui:define>
+
+    <ui:define name="content">
+        <h1>Welcome, #{currentUser.displayName}</h1>
+        <p>Your assigned and recently reported issues will appear here (FIND-4, Phase 4).
+           For now, start from the <h:link outcome="/projects" value="projects list"/>.</p>
+
+        <section class="card" aria-labelledby="system-heading">
+            <h2 id="system-heading">System status</h2>
+            <h:panelGroup rendered="#{dashboardBean.databaseConnected}" layout="block" styleClass="status status-ok">
+                <strong>Database connected.</strong>
+                <span class="status-detail">#{dashboardBean.databaseVersion}</span>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{not dashboardBean.databaseConnected}" layout="block" styleClass="status status-error">
+                <strong>Database not reachable.</strong>
+                <span class="status-detail">Check that PostgreSQL is running and that DB_URL, DB_USER and DB_PASSWORD are correct.</span>
+            </h:panelGroup>
+        </section>
+    </ui:define>
+
+</ui:composition>

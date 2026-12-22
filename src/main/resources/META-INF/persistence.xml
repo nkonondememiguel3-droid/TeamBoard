@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.2"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
+
+    <!-- JTA: the container opens and commits transactions (@Transactional on services). -->
+    <persistence-unit name="teamboard" transaction-type="JTA">
+        <jta-data-source>jdbc/teamboard</jta-data-source>
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+        <!--
+          No second-level cache: every read goes to PostgreSQL. Simpler to reason about while
+          learning, and safe if several app instances ever share the database.
+        -->
+        <shared-cache-mode>NONE</shared-cache-mode>
+
+        <properties>
+            <!--
+              Dev schema management (EclipseLink-specific): creates missing tables and adds missing
+              columns on startup, and never drops data. It does not change or remove existing
+              columns; after such a change, reset the dev database with: docker compose down -v
+            -->
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+        </properties>
+    </persistence-unit>
+</persistence>

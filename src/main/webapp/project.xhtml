@@ -1,0 +1,66 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="key" value="#{projectIssuesBean.key}"/>
+            <f:viewAction action="#{projectIssuesBean.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{projectIssuesBean.project.name}</ui:define>
+
+    <ui:define name="content">
+        <p class="breadcrumb"><h:link outcome="/projects" value="Projects"/> /</p>
+        <div class="page-head">
+            <h1>#{projectIssuesBean.project.name} <span class="project-key">#{projectIssuesBean.project.projectKey}</span></h1>
+            <h:link outcome="/issue-edit" value="New issue" styleClass="btn btn-primary">
+                <f:param name="project" value="#{projectIssuesBean.project.projectKey}"/>
+            </h:link>
+        </div>
+        <p class="muted">#{projectIssuesBean.project.description}</p>
+
+        <h:panelGroup rendered="#{empty projectIssuesBean.issues}" layout="block" styleClass="card empty">
+            No issues yet.
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{not empty projectIssuesBean.issues}" layout="block" styleClass="table-wrap">
+            <table class="issue-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Key</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Assignee</th>
+                        <th scope="col">Due</th>
+                        <th scope="col">Updated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ui:repeat value="#{projectIssuesBean.issues}" var="i">
+                        <tr>
+                            <td class="nowrap">
+                                <h:link outcome="/issue" value="#{i.key}">
+                                    <f:param name="key" value="#{i.key}"/>
+                                </h:link>
+                            </td>
+                            <td>#{i.title}</td>
+                            <td><span class="badge status-#{i.status}">#{i.status.label}</span></td>
+                            <td><span class="badge priority-#{i.priority}">#{i.priority.label}</span></td>
+                            <td>#{i.type.label}</td>
+                            <td>#{empty i.assignee ? '—' : i.assignee.displayName}</td>
+                            <td class="nowrap #{i.overdue ? 'overdue' : ''}">#{fmt.date(i.dueDate)}</td>
+                            <td class="nowrap">#{fmt.dateTime(i.updatedAt)}</td>
+                        </tr>
+                    </ui:repeat>
+                </tbody>
+            </table>
+        </h:panelGroup>
+    </ui:define>
+
+</ui:composition>

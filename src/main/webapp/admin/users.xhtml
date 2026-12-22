@@ -1,0 +1,85 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:a="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Admin: users</ui:define>
+
+    <ui:define name="content">
+        <h1>Admin</h1>
+        <ui:include src="/WEB-INF/templates/admin-nav.xhtml"/>
+
+        <h:form id="userForm" styleClass="card form">
+            <h2>New user</h2>
+            <div class="field-row">
+                <div class="field">
+                    <h:outputLabel for="username" value="Username"/>
+                    <h:inputText id="username" value="#{adminUsersBean.newUser.username}"
+                                 a:maxlength="50" a:autocomplete="off" a:autocapitalize="none"/>
+                    <span class="hint">Lowercase letters, digits, dots, dashes or underscores.</span>
+                    <h:message for="username" styleClass="field-error"/>
+                </div>
+                <div class="field">
+                    <h:outputLabel for="displayName" value="Display name"/>
+                    <h:inputText id="displayName" value="#{adminUsersBean.newUser.displayName}" a:maxlength="100"/>
+                    <h:message for="displayName" styleClass="field-error"/>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <h:outputLabel for="email" value="Email"/>
+                    <h:inputText id="email" value="#{adminUsersBean.newUser.email}" a:type="email" a:maxlength="254"/>
+                    <h:message for="email" styleClass="field-error"/>
+                </div>
+                <div class="field field-narrow">
+                    <h:outputLabel for="role" value="Role"/>
+                    <h:selectOneMenu id="role" value="#{adminUsersBean.newUser.role}">
+                        <f:selectItems value="#{adminUsersBean.roles}" var="r" itemValue="#{r}" itemLabel="#{r.label}"/>
+                    </h:selectOneMenu>
+                </div>
+            </div>
+            <div class="field">
+                <h:outputLabel for="password" value="Initial password"/>
+                <h:inputSecret id="password" value="#{adminUsersBean.initialPassword}" a:autocomplete="new-password"/>
+                <span class="hint">At least 8 characters. Give it to the user privately.</span>
+                <h:message for="password" styleClass="field-error"/>
+            </div>
+            <div class="actions">
+                <h:commandButton value="Create user" action="#{adminUsersBean.create}" styleClass="btn btn-primary"/>
+            </div>
+        </h:form>
+
+        <section class="card" aria-labelledby="users-heading">
+            <h2 id="users-heading">All users</h2>
+            <div class="table-wrap">
+                <table class="issue-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Username</th>
+                            <th scope="col">Display name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Role</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ui:repeat value="#{adminUsersBean.users}" var="u">
+                            <tr class="#{u.active ? '' : 'inactive'}">
+                                <td>#{u.username}</td>
+                                <td>#{u.displayName}</td>
+                                <td>#{u.email}</td>
+                                <td><span class="badge role-#{u.role}">#{u.role.label}</span></td>
+                                <td>#{u.active ? 'Active' : 'Inactive'}</td>
+                                <td class="nowrap">#{fmt.dateTime(u.createdAt)}</td>
+                            </tr>
+                        </ui:repeat>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </ui:define>
+
+</ui:composition>

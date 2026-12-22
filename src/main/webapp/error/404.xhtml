@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Page not found</ui:define>
+
+    <ui:define name="content">
+        <section class="card error-card">
+            <p class="error-code">404</p>
+            <h1>Page not found</h1>
+            <p>The page, project or issue you asked for does not exist. Check the address, or start from the projects list.</p>
+            <p><h:link outcome="/index" value="Go to the dashboard"/></p>
+        </section>
+    </ui:define>
+
+</ui:composition>

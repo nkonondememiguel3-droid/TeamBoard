@@ -1,0 +1,35 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Projects</ui:define>
+
+    <ui:define name="content">
+        <div class="page-head">
+            <h1>Projects</h1>
+            <h:link outcome="/admin/projects" value="New project" styleClass="btn" rendered="#{currentUser.admin}"/>
+        </div>
+
+        <h:panelGroup rendered="#{empty projectsBean.projects}" layout="block" styleClass="card empty">
+            No projects yet. An admin can create one.
+        </h:panelGroup>
+
+        <ul class="project-list">
+            <ui:repeat value="#{projectsBean.projects}" var="p">
+                <li class="card project-card">
+                    <h2>
+                        <h:link outcome="/project" value="#{p.name}">
+                            <f:param name="key" value="#{p.projectKey}"/>
+                        </h:link>
+                        <span class="project-key">#{p.projectKey}</span>
+                    </h2>
+                    <p class="muted">#{p.description}</p>
+                    <p class="open-count"><strong>#{p.openIssues}</strong> open #{p.openIssues == 1 ? 'issue' : 'issues'}</p>
+                </li>
+            </ui:repeat>
+        </ul>
+    </ui:define>
+
+</ui:composition>

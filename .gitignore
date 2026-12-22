@@ -1,2 +1,6 @@
 target/
 .mvn/wrapper/maven-wrapper.jar
+.env
+.idea/workspace.xml
+.idea/shelf/
+*.iml

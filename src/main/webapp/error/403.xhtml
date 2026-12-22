@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Access denied</ui:define>
+
+    <ui:define name="content">
+        <section class="card error-card">
+            <p class="error-code">403</p>
+            <h1>Access denied</h1>
+            <p>You don't have permission to see this page. It is only available to admins.</p>
+            <p><h:link outcome="/index" value="Go to the dashboard"/></p>
+        </section>
+    </ui:define>
+
+</ui:composition>

@@ -1,8 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app version="6.1"
          xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd">
+
+    <display-name>TeamBoard</display-name>
+
+    <!-- Development shows detailed Faces errors; switch to Production for deployment (Phase 6). -->
+    <context-param>
+        <param-name>jakarta.faces.PROJECT_STAGE</param-name>
+        <param-value>Development</param-value>
+    </context-param>
+
+    <!-- View state kept on the server: part of Faces' built-in CSRF protection. -->
+    <context-param>
+        <param-name>jakarta.faces.STATE_SAVING_METHOD</param-name>
+        <param-value>server</param-value>
+    </context-param>
+
+    <!-- An empty text field sets null rather than "" on the bean, so optional fields stay null. -->
+    <context-param>
+        <param-name>jakarta.faces.INTERPRET_EMPTY_STRING_SUBMITTED_VALUES_AS_NULL</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <!-- Strip HTML comments from Facelets output. -->
+    <context-param>
+        <param-name>jakarta.faces.FACELETS_SKIP_COMMENTS</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <servlet>
+        <servlet-name>FacesServlet</servlet-name>
+        <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FacesServlet</servlet-name>
+        <url-pattern>*.xhtml</url-pattern>
+    </servlet-mapping>
+
     <welcome-file-list>
-        <welcome-file>index.html</welcome-file>
+        <welcome-file>index.xhtml</welcome-file>
     </welcome-file-list>
+
+    <!--
+      A name for the "teamboard" persistence unit that Jakarta Data repositories can point at with
+      @Repository(dataStore = "java:app/env/persistence/teamboard"); see DataStores.
+    -->
+    <persistence-unit-ref>
+        <persistence-unit-ref-name>java:app/env/persistence/teamboard</persistence-unit-ref-name>
+        <persistence-unit-name>teamboard</persistence-unit-name>
+    </persistence-unit-ref>
+
+    <!-- ===== Security (AUTH-3). The login mechanism itself is in security/SecurityConfig.java. ===== -->
+
+    <!--
+      The servlet container picks the most specific matching URL pattern. Exact paths and the
+      longer prefixes below therefore override the catch-all "/*".
+    -->
+
+    <!-- Public: the login page, CSS and other Faces resources, and the error pages. No auth-constraint = no sign-in needed. -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Public</web-resource-name>
+            <url-pattern>/login.xhtml</url-pattern>
+            <url-pattern>/jakarta.faces.resource/*</url-pattern>
+            <url-pattern>/error/*</url-pattern>
+        </web-resource-collection>
+    </security-constraint>
+
+    <!-- Admin pages: ADMIN only. A signed-in member gets 403. -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Admin</web-resource-name>
+            <url-pattern>/admin/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>ADMIN</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- Everything else: any signed-in user. A visitor is sent to the login page. -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Members</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>ADMIN</role-name>
+            <role-name>MEMBER</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <security-role>
+        <role-name>ADMIN</role-name>
+    </security-role>
+    <security-role>
+        <role-name>MEMBER</role-name>
+    </security-role>
+
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error/403.xhtml</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error/404.xhtml</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error/500.xhtml</location>
+    </error-page>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
 </web-app>

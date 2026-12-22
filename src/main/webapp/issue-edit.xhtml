@@ -1,0 +1,115 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:a="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="project" value="#{issueEditBean.projectKey}"/>
+            <f:viewParam name="key" value="#{issueEditBean.key}"/>
+            <f:viewAction action="#{issueEditBean.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{issueEditBean.pageTitle}</ui:define>
+
+    <ui:define name="content">
+        <p class="breadcrumb">
+            <h:link outcome="/projects" value="Projects"/> /
+            <h:link outcome="/project" value="#{issueEditBean.project.name}">
+                <f:param name="key" value="#{issueEditBean.project.projectKey}"/>
+            </h:link> /
+        </p>
+        <h1>#{issueEditBean.pageTitle}</h1>
+
+        <h:form id="issueForm" styleClass="card form">
+            <div class="field">
+                <h:outputLabel for="title" value="Title"/>
+                <h:inputText id="title" value="#{issueEditBean.issue.title}" a:maxlength="200" a:autofocus="autofocus"/>
+                <h:message for="title" styleClass="field-error"/>
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="description" value="Description"/>
+                <h:inputTextarea id="description" value="#{issueEditBean.issue.description}" rows="8"/>
+                <h:message for="description" styleClass="field-error"/>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <h:outputLabel for="type" value="Type"/>
+                    <h:selectOneMenu id="type" value="#{issueEditBean.issue.type}">
+                        <f:selectItems value="#{options.types}" var="t" itemValue="#{t}" itemLabel="#{t.label}"/>
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="priority" value="Priority"/>
+                    <h:selectOneMenu id="priority" value="#{issueEditBean.issue.priority}">
+                        <f:selectItems value="#{options.priorities}" var="p" itemValue="#{p}" itemLabel="#{p.label}"/>
+                    </h:selectOneMenu>
+                </div>
+
+                <!-- A new issue always starts OPEN (ISS-1). -->
+                <ui:fragment rendered="#{not issueEditBean.newIssue}">
+                    <div class="field">
+                        <h:outputLabel for="status" value="Status"/>
+                        <h:selectOneMenu id="status" value="#{issueEditBean.issue.status}">
+                            <f:selectItems value="#{options.statuses}" var="s" itemValue="#{s}" itemLabel="#{s.label}"/>
+                        </h:selectOneMenu>
+                    </div>
+                </ui:fragment>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <h:outputLabel for="assignee" value="Assignee"/>
+                    <!-- UserConverter (forClass = User.class) turns options into User objects. -->
+                    <h:selectOneMenu id="assignee" value="#{issueEditBean.issue.assignee}">
+                        <f:selectItem itemLabel="Unassigned" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{issueEditBean.assignableUsers}" var="u" itemValue="#{u}" itemLabel="#{u.displayName}"/>
+                    </h:selectOneMenu>
+                    <h:message for="assignee" styleClass="field-error"/>
+                </div>
+
+                <!--
+                  Two copies of the due-date input: only one is rendered, and only the new-issue one
+                  also checks the OnCreate group, which holds @FutureOrTodayDate.
+                -->
+                <ui:fragment rendered="#{issueEditBean.newIssue}">
+                    <div class="field">
+                        <h:outputLabel for="dueDateNew" value="Due date (optional)"/>
+                        <h:inputText id="dueDateNew" a:type="date" value="#{issueEditBean.issue.dueDate}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                            <f:validateBean validationGroups="jakarta.validation.groups.Default,dream.tech.learn.teamboard.domain.validation.OnCreate"/>
+                        </h:inputText>
+                        <h:message for="dueDateNew" styleClass="field-error"/>
+                    </div>
+                </ui:fragment>
+                <ui:fragment rendered="#{not issueEditBean.newIssue}">
+                    <div class="field">
+                        <h:outputLabel for="dueDateEdit" value="Due date (optional)"/>
+                        <h:inputText id="dueDateEdit" a:type="date" value="#{issueEditBean.issue.dueDate}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        <h:message for="dueDateEdit" styleClass="field-error"/>
+                    </div>
+                </ui:fragment>
+            </div>
+
+            <div class="actions">
+                <h:commandButton value="#{issueEditBean.newIssue ? 'Create issue' : 'Save changes'}"
+                                 action="#{issueEditBean.save}" styleClass="btn btn-primary"/>
+                <h:link outcome="/project" value="Cancel" styleClass="btn btn-link" rendered="#{issueEditBean.newIssue}">
+                    <f:param name="key" value="#{issueEditBean.project.projectKey}"/>
+                </h:link>
+                <h:link outcome="/issue" value="Cancel" styleClass="btn btn-link" rendered="#{not issueEditBean.newIssue}">
+                    <f:param name="key" value="#{issueEditBean.issue.key}"/>
+                </h:link>
+            </div>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

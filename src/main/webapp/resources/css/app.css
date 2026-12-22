@@ -1,0 +1,311 @@
+/* TeamBoard: plain CSS, no framework. */
+
+:root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #1d2330;
+    --muted: #5a6273;
+    --border: #d9dde4;
+    --brand: #1f4fa3;
+    --brand-dark: #173c7d;
+    --ok-bg: #e3f4e8;
+    --ok-text: #155d2c;
+    --error-bg: #fbe5e5;
+    --error-text: #8a1c1c;
+    --warn-bg: #fff3d6;
+    --warn-text: #6b4a00;
+    --radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+
+h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+
+/* Header */
+.site-header {
+    background: var(--brand);
+    color: #fff;
+}
+
+.nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.logo {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+.logo:hover { color: #fff; }
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-links a { color: #fff; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; color: #fff; }
+.nav-placeholder { color: rgba(255, 255, 255, 0.6); }
+
+.nav-user { margin-left: auto; }
+
+/* Main content */
+.content {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+}
+
+/* Messages from h:messages */
+.messages {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+.messages li {
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+}
+.msg-info  { background: var(--ok-bg);    color: var(--ok-text); }
+.msg-warn  { background: var(--warn-bg);  color: var(--warn-text); }
+.msg-error { background: var(--error-bg); color: var(--error-text); }
+
+/* Status boxes */
+.status {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.status-ok    { background: var(--ok-bg);    color: var(--ok-text); }
+.status-error { background: var(--error-bg); color: var(--error-text); }
+.status-detail { font-size: 0.9rem; overflow-wrap: anywhere; }
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem;
+}
+.site-footer p { margin: 0; }
+
+@media (max-width: 600px) {
+    .nav-user { margin-left: 0; width: 100%; }
+    h1 { font-size: 1.35rem; }
+}
+
+/* ---- Phase 2: pages, forms, tables, badges ---- */
+
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.breadcrumb { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.9rem; }
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+}
+.page-head h1 { margin: 0; }
+
+.project-key, .issue-key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8em;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.empty { color: var(--muted); }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover { border-color: var(--brand); color: var(--brand); }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-dark); color: #fff; }
+.btn-link { border-color: transparent; background: none; color: var(--brand); }
+
+/* Project list */
+.project-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+.project-card { margin-top: 0; }
+.project-card h2 { display: flex; align-items: baseline; gap: 0.5rem; }
+.open-count { margin: 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-top: 1rem; }
+.issue-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    font-size: 0.95rem;
+}
+.issue-table th, .issue-table td {
+    text-align: left;
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+.issue-table th { font-weight: 600; color: var(--muted); background: var(--bg); }
+
+.overdue { color: var(--error-text); font-weight: 600; }
+
+/* Badges: dark text on light backgrounds for enough contrast */
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+.status-OPEN        { background: #e7eefc; color: #1c3f8a; }
+.status-IN_PROGRESS { background: #fff3d6; color: #6b4a00; }
+.status-IN_REVIEW   { background: #efe6fb; color: #4f2a8a; }
+.status-DONE        { background: #e3f4e8; color: #155d2c; }
+.priority-LOW       { background: #eef0f3; color: #3e4554; }
+.priority-MEDIUM    { background: #e7eefc; color: #1c3f8a; }
+.priority-HIGH      { background: #ffe8d6; color: #7a3a00; }
+.priority-CRITICAL  { background: #fbe5e5; color: #8a1c1c; border-color: #e6a3a3; }
+
+/* Issue page */
+.issue-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0 1.5rem;
+}
+.issue-layout .card { margin-top: 1rem; }
+.description { white-space: pre-wrap; display: block; }
+.details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1rem;
+    margin: 0;
+}
+.details dt { color: var(--muted); }
+.details dd { margin: 0; }
+
+/* Forms */
+.form { max-width: 760px; }
+.field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; flex: 1; min-width: 180px; }
+.field-narrow { flex: 0 0 160px; min-width: 140px; }
+.field-row { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.field label { font-weight: 600; }
+.field input, .field select, .field textarea {
+    font: inherit;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--text);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+}
+.field textarea { resize: vertical; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+.field-error { color: var(--error-text); font-size: 0.9rem; }
+.actions { display: flex; gap: 0.5rem; align-items: center; }
+
+@media (max-width: 760px) {
+    .issue-layout { grid-template-columns: 1fr; }
+}
+
+/* ---- Phase 3: sign-in, header user, admin sub-navigation, error pages ---- */
+
+.nav-user { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+.user-name { color: #fff; }
+.btn-header {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+    padding: 0.3rem 0.75rem;
+}
+.btn-header:hover { background: rgba(255, 255, 255, 0.15); border-color: #fff; color: #fff; }
+
+.login-page { justify-content: center; }
+.login-box { width: 100%; max-width: 380px; margin: 0 auto; padding: 3rem 1rem; }
+.login-logo { font-weight: 700; font-size: 1.4rem; color: var(--brand); margin: 0 0 1rem; }
+.login-box .form { margin-top: 1rem; }
+.btn-block { width: 100%; }
+
+.subnav {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--border);
+    margin: 0.5rem 0 0;
+}
+.subnav a {
+    padding: 0.5rem 0.9rem;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+.subnav a.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+
+.role-ADMIN  { background: #efe6fb; color: #4f2a8a; }
+.role-MEMBER { background: #eef0f3; color: #3e4554; }
+tr.inactive td { color: var(--muted); }
+
+.error-card { max-width: 560px; }
+.error-code { font-size: 2.5rem; font-weight: 700; color: var(--muted); margin: 0; }

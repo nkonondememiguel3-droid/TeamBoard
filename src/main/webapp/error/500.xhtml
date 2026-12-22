@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Something went wrong</ui:define>
+
+    <ui:define name="content">
+        <section class="card error-card">
+            <p class="error-code">500</p>
+            <h1>Something went wrong</h1>
+            <p>An unexpected error occurred. Try again, and if it keeps happening, tell an admin what you were doing.</p>
+            <p><h:link outcome="/index" value="Go to the dashboard"/></p>
+        </section>
+    </ui:define>
+
+</ui:composition>

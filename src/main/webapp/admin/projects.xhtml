@@ -1,0 +1,71 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:a="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Admin: projects</ui:define>
+
+    <ui:define name="content">
+        <h1>Admin</h1>
+        <ui:include src="/WEB-INF/templates/admin-nav.xhtml"/>
+
+        <h:form id="projectForm" styleClass="card form">
+            <h2>New project</h2>
+            <div class="field-row">
+                <div class="field field-narrow">
+                    <h:outputLabel for="key" value="Key"/>
+                    <h:inputText id="key" value="#{adminProjectsBean.newProject.projectKey}"
+                                 a:maxlength="10" a:placeholder="TB" a:autocapitalize="characters"/>
+                    <span class="hint">2–10 uppercase letters. Cannot change later.</span>
+                    <h:message for="key" styleClass="field-error"/>
+                </div>
+                <div class="field">
+                    <h:outputLabel for="name" value="Name"/>
+                    <h:inputText id="name" value="#{adminProjectsBean.newProject.name}" a:maxlength="100"/>
+                    <h:message for="name" styleClass="field-error"/>
+                </div>
+            </div>
+            <div class="field">
+                <h:outputLabel for="description" value="Description"/>
+                <h:inputTextarea id="description" value="#{adminProjectsBean.newProject.description}" rows="3"/>
+                <h:message for="description" styleClass="field-error"/>
+            </div>
+            <div class="actions">
+                <h:commandButton value="Create project" action="#{adminProjectsBean.create}" styleClass="btn btn-primary"/>
+            </div>
+        </h:form>
+
+        <section class="card" aria-labelledby="all-heading">
+            <h2 id="all-heading">All projects</h2>
+            <div class="table-wrap">
+                <table class="issue-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Key</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Created</th>
+                            <th scope="col">State</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ui:repeat value="#{adminProjectsBean.projects}" var="p">
+                            <tr>
+                                <td>
+                                    <h:link outcome="/project" value="#{p.projectKey}">
+                                        <f:param name="key" value="#{p.projectKey}"/>
+                                    </h:link>
+                                </td>
+                                <td>#{p.name}</td>
+                                <td class="nowrap">#{fmt.dateTime(p.createdAt)}</td>
+                                <td>#{p.archived ? 'Archived' : 'Active'}</td>
+                            </tr>
+                        </ui:repeat>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:h="jakarta.faces.html"
+      xmlns:a="jakarta.faces.passthrough">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Sign in · TeamBoard</title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+<h:body styleClass="login-page">
+    <main class="login-box">
+        <p class="login-logo">TeamBoard</p>
+        <h1>Sign in</h1>
+
+        <h:form id="loginForm" styleClass="card form">
+            <h:messages styleClass="messages" errorClass="msg-error" infoClass="msg-info" globalOnly="true"/>
+
+            <div class="field">
+                <h:outputLabel for="username" value="Username"/>
+                <h:inputText id="username" value="#{loginBean.username}"
+                             a:autocomplete="username" a:autofocus="autofocus" a:autocapitalize="none"/>
+                <h:message for="username" styleClass="field-error"/>
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="password" value="Password"/>
+                <h:inputSecret id="password" value="#{loginBean.password}" a:autocomplete="current-password"/>
+                <h:message for="password" styleClass="field-error"/>
+            </div>
+
+            <div class="actions">
+                <h:commandButton value="Sign in" action="#{loginBean.signIn}" styleClass="btn btn-primary btn-block"/>
+            </div>
+        </h:form>
+    </main>
+</h:body>
+</html>

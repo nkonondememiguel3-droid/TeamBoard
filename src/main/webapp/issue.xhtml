@@ -1,0 +1,73 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="key" value="#{issueBean.key}"/>
+            <f:viewAction action="#{issueBean.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{issueBean.issue.key} #{issueBean.issue.title}</ui:define>
+
+    <ui:define name="content">
+        <ui:param name="issue" value="#{issueBean.issue}"/>
+
+        <p class="breadcrumb">
+            <h:link outcome="/projects" value="Projects"/> /
+            <h:link outcome="/project" value="#{issue.project.name}">
+                <f:param name="key" value="#{issue.project.projectKey}"/>
+            </h:link> /
+        </p>
+
+        <div class="page-head">
+            <h1><span class="issue-key">#{issue.key}</span> #{issue.title}</h1>
+            <h:link outcome="/issue-edit" value="Edit" styleClass="btn">
+                <f:param name="key" value="#{issue.key}"/>
+            </h:link>
+        </div>
+
+        <div class="issue-layout">
+            <section class="card" aria-labelledby="description-heading">
+                <h2 id="description-heading">Description</h2>
+                <h:outputText value="#{issue.description}" styleClass="description" rendered="#{not empty issue.description}"/>
+                <h:outputText value="No description." styleClass="muted" rendered="#{empty issue.description}"/>
+            </section>
+
+            <section class="card" aria-labelledby="details-heading">
+                <h2 id="details-heading">Details</h2>
+                <dl class="details">
+                    <dt>Status</dt>
+                    <dd><span class="badge status-#{issue.status}">#{issue.status.label}</span></dd>
+                    <dt>Priority</dt>
+                    <dd><span class="badge priority-#{issue.priority}">#{issue.priority.label}</span></dd>
+                    <dt>Type</dt>
+                    <dd>#{issue.type.label}</dd>
+                    <dt>Assignee</dt>
+                    <dd>#{empty issue.assignee ? 'Unassigned' : issue.assignee.displayName}</dd>
+                    <dt>Reporter</dt>
+                    <dd>#{issue.reporter.displayName}</dd>
+                    <dt>Due date</dt>
+                    <dd class="#{issue.overdue ? 'overdue' : ''}">#{empty issue.dueDate ? '—' : fmt.date(issue.dueDate)}#{issue.overdue ? ' (overdue)' : ''}</dd>
+                    <dt>Created</dt>
+                    <dd>#{fmt.dateTime(issue.createdAt)}</dd>
+                    <dt>Updated</dt>
+                    <dd>#{fmt.dateTime(issue.updatedAt)}</dd>
+                    <ui:fragment rendered="#{not empty issue.resolvedAt}">
+                        <dt>Resolved</dt>
+                        <dd>#{fmt.dateTime(issue.resolvedAt)}</dd>
+                    </ui:fragment>
+                </dl>
+            </section>
+        </div>
+
+        <section class="card" aria-labelledby="comments-heading">
+            <h2 id="comments-heading">Comments</h2>
+            <p class="muted">Comments arrive with COM-1 (Phase 4), and the activity log with ACT-1 (Phase 5).</p>
+        </section>
+    </ui:define>
+
+</ui:composition>

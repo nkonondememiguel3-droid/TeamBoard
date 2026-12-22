@@ -1,0 +1,9 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <!-- Included by admin pages: ui:include src="/WEB-INF/templates/admin-nav.xhtml" -->
+    <nav class="subnav" aria-label="Admin">
+        <h:link outcome="/admin/users" value="Users" styleClass="#{view.viewId == '/admin/users.xhtml' ? 'active' : ''}"/>
+        <h:link outcome="/admin/projects" value="Projects" styleClass="#{view.viewId == '/admin/projects.xhtml' ? 'active' : ''}"/>
+    </nav>
+</ui:composition>

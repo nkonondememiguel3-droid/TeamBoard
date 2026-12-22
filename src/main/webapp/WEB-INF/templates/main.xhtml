@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:insert name="metadata"/>
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title><ui:insert name="title">TeamBoard</ui:insert> · TeamBoard</title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+<h:body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main">
+            <h:link outcome="/index" styleClass="logo">TeamBoard</h:link>
+            <ui:fragment rendered="#{currentUser.signedIn}">
+                <ul class="nav-links">
+                    <li><h:link outcome="/index" value="Dashboard"/></li>
+                    <li><h:link outcome="/projects" value="Projects"/></li>
+                    <ui:fragment rendered="#{currentUser.admin}">
+                        <li><h:link outcome="/admin/users" value="Admin"/></li>
+                    </ui:fragment>
+                </ul>
+                <!-- Sign out is a POST, so Faces' view state protects it against CSRF. -->
+                <h:form id="signOutForm" styleClass="nav-user">
+                    <span class="user-name">#{currentUser.displayName}</span>
+                    <h:commandButton value="Sign out" action="#{loginBean.signOut}" styleClass="btn btn-header"/>
+                </h:form>
+            </ui:fragment>
+        </nav>
+    </header>
+
+    <main class="content">
+        <h:messages id="messages" styleClass="messages" infoClass="msg-info"
+                    warnClass="msg-warn" errorClass="msg-error" globalOnly="true"/>
+        <ui:insert name="content"/>
+    </main>
+
+    <footer class="site-footer">
+        <p>TeamBoard · Jakarta EE 11 on Open Liberty</p>
+    </footer>
+</h:body>
+</html>
